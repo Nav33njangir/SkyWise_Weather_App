@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SkyWise: Weather that tells you what to do</title>
+  <meta name="theme-color" content="#0f1b33">
+  <meta name="description" content="SkyWise is a responsive weather app with outfit advice, rain countdown and offline support.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app" class="app">
+  <div v-if="!online" class="banner offline" role="status">📡 You are offline. Showing the last saved data.</div>
+
+  <transition name="fade"><div v-if="toast" class="toast" role="status">{{ toast }}</div></transition>
+
+  <header class="topbar">
+    <div class="brand">🌤️ SkyWise</div>
+    <span class="muted">{{ sourceText }}</span>
+  </header>
+
+  <main>
+    <transition name="fade" mode="out-in">
+      <keep-alive>
+        <component :is="viewName"></component>
+      </keep-alive>
+    </transition>
+  </main>
+
+  <nav class="nav" aria-label="Main">
+    <a v-for="t in tabs" :key="t.id" :href="'#' + t.id" :class="{ active: t.id === current }" :aria-current="t.id === current ? 'page' : null">
+      <span>{{ t.icon }}</span>{{ t.label }}
+    </a>
+  </nav>
+
+  <footer class="muted credit">SkyWise v0.3 · Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a></footer>
+</div>
+
+<noscript><p style="padding:16px;color:#fff">SkyWise needs JavaScript to show the weather.</p></noscript>
+<script src="vue.global.prod.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

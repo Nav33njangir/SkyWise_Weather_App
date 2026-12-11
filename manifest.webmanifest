@@ -1,0 +1,14 @@
+{
+  "name": "SkyWise: Weather that tells you what to do",
+  "short_name": "SkyWise",
+  "description": "Responsive weather app with outfit advice, rain countdown and offline support.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f1b33",
+  "theme_color": "#0f1b33",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
